@@ -1,12 +1,13 @@
-import type { Metadata } from "next"
-import { Poppins } from 'next/font/google'
-import "./globals.css"
-import { siteConfig } from "@/config/site"
+import type { Metadata } from "next";
+import { Poppins } from "next/font/google";
+import "./globals.css";
+import { siteConfig } from "@/config/site";
+import Script from "next/script"; // 1. Importe o componente Script
 
 const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800']
-})
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -14,7 +15,8 @@ export const metadata: Metadata = {
     default: `${siteConfig.name} | Veterinário em Domicílio na Baixada Santista`,
     template: `%s | ${siteConfig.name}`,
   },
-  description: "Evite o estresse de levar seu pet à clínica. Dr. Vinícius oferece consultas, vacinas, exames e todo o cuidado veterinário necessário na segurança e conforto da sua casa na Baixada Santista.",
+  description:
+    "Evite o estresse de levar seu pet à clínica. Dr. Vinícius oferece consultas, vacinas, exames e todo o cuidado veterinário necessário na segurança e conforto da sua casa na Baixada Santista.",
   keywords: siteConfig.keywords,
   authors: [{ name: siteConfig.author }],
   creator: siteConfig.author,
@@ -23,11 +25,12 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
-    type: 'website',
-    locale: 'pt_BR',
+    type: "website",
+    locale: "pt_BR",
     url: siteConfig.url,
     title: `${siteConfig.name} | Veterinário em Domicílio`,
-    description: "Atendimento veterinário profissional para cães e gatos, no conforto e segurança do seu lar.",
+    description:
+      "Atendimento veterinário profissional para cães e gatos, no conforto e segurança do seu lar.",
     images: [
       {
         url: siteConfig.ogImage,
@@ -38,53 +41,67 @@ export const metadata: Metadata = {
     ],
   },
   twitter: {
-    card: 'summary_large_image',
+    card: "summary_large_image",
     title: `${siteConfig.name} | Veterinário em Domicílio`,
-    description: "Atendimento veterinário profissional para cães e gatos, no conforto e segurança do seu lar.",
+    description:
+      "Atendimento veterinário profissional para cães e gatos, no conforto e segurança do seu lar.",
     images: [siteConfig.ogImage],
   },
-}
+};
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode
+  children: React.ReactNode;
 }>) {
   return (
     <html lang="pt-BR" className="!scroll-smooth">
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "VeterinaryCare",
-            "name": "Dr. Vinícius Fonseca - Atendimento Veterinário Domiciliar",
-            "description": "Atendimento veterinário profissional para cães e gatos em Santos, São Vicente, Praia Grande e Cubatão.",
-            "url": siteConfig.url,
-            "telephone": "+5513991298550",
-            "image": `${siteConfig.url}${siteConfig.ogImage}`,
-            "address": {
-              "@type": "PostalAddress",
-              "addressLocality": "São Vicente",
-              "addressRegion": "SP",
-              "addressCountry": "BR"
-            },
-            "areaServed": [
-              { "@type": "City", "name": "Santos" },
-              { "@type": "City", "name": "São Vicente" },
-              { "@type": "City", "name": "Praia Grande" },
-              { "@type": "City", "name": "Cubatão" }
-            ]
-          }) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "VeterinaryCare",
+              name: "Dr. Vinícius Fonseca - Atendimento Veterinário Domiciliar",
+              description:
+                "Atendimento veterinário profissional para cães e gatos em Santos, São Vicente, Praia Grande e Cubatão.",
+              url: siteConfig.url,
+              telephone: "+5513991298550",
+              image: `${siteConfig.url}${siteConfig.ogImage}`,
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "São Vicente",
+                addressRegion: "SP",
+                addressCountry: "BR",
+              },
+              areaServed: [
+                { "@type": "City", name: "Santos" },
+                { "@type": "City", name: "São Vicente" },
+                { "@type": "City", name: "Praia Grande" },
+                { "@type": "City", name: "Cubatão" },
+              ],
+            }),
+          }}
         />
       </head>
       <body className={poppins.className}>
         <div className="flex min-h-screen flex-col bg-white">
-          <main className="flex-grow">
-            {children}
-          </main>
+          <main className="flex-grow">{children}</main>
         </div>
+        <Script
+          strategy="afterInteractive"
+          src="https://www.googletagmanager.com/gtag/js?id=G-YKY0G43C07"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-YKY0G43C07');
+          `}
+        </Script>
       </body>
     </html>
-  )
+  );
 }
