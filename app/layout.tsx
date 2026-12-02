@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Bricolage_Grotesque, Public_Sans } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
-import Script from "next/script"; // 1. Importe o componente Script
+import Script from "next/script";
 
-const poppins = Poppins({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-bricolage",
+});
+
+const publicSans = Public_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-public-sans",
 });
 
 export const metadata: Metadata = {
@@ -55,7 +62,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className="!scroll-smooth">
+    <html
+      lang="pt-BR"
+      className={`${bricolage.variable} ${publicSans.variable}`}
+    >
       <head>
         <script
           type="application/ld+json"
@@ -85,9 +95,9 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={poppins.className}>
-        <div className="flex min-h-screen flex-col bg-white">
-          <main className="flex-grow">{children}</main>
+      <body className="bg-[var(--color-ground)] text-[var(--color-ink)] antialiased">
+        <div className="flex min-h-screen flex-col">
+          <div className="flex-grow">{children}</div>
         </div>
         <Script
           strategy="afterInteractive"

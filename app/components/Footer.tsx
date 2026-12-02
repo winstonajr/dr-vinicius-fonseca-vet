@@ -1,167 +1,145 @@
-"use client";
+'use client'
 
-import React from "react";
-import Image from "next/image";
-import { motion, Variants } from "framer-motion";
-import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa";
-import { useSmoothScroll } from "../hooks/useSmoothScroll";
+import React from 'react'
+import Image from 'next/image'
+import { FaFacebookF, FaInstagram, FaWhatsapp } from 'react-icons/fa'
+import { useSmoothScroll } from '../hooks/useSmoothScroll'
 
-// --- DADOS E CONSTANTES ---
-// MUDANÇA 1: Lista de links expandida para ser um mapa do site completo
 const navLinks = [
-  { href: "#inicio", label: "Início" },
-  { href: "#sobre", label: "Sobre" },
-  { href: "#servicos", label: "Serviços" },
-  { href: "#area-atendimento", label: "Área de Atendimento" },
-  { href: "#galeria", label: "Galeria" },
-  { href: "#agendamento", label: "Agendamento" },
-  { href: "#faq", label: "Dúvidas Frequentes" },
-];
+  { href: '#inicio', label: 'Início' },
+  { href: '#sobre', label: 'Sobre' },
+  { href: '#servicos', label: 'Serviços' },
+  { href: '#area-atendimento', label: 'Área de Atendimento' },
+  { href: '#galeria', label: 'Galeria' },
+  { href: '#agendamento', label: 'Agendamento' },
+  { href: '#faq', label: 'Dúvidas Frequentes' },
+]
 
 const socialLinks = [
   {
-    name: "Instagram",
-    href: "https://www.instagram.com/vet.vinicius_fonseca",
+    name: 'Instagram',
+    href: 'https://www.instagram.com/vet.vinicius_fonseca',
     icon: FaInstagram,
     disabled: false,
   },
-  { name: "Facebook", href: "#", icon: FaFacebookF, disabled: true },
+  { name: 'Facebook', href: '#', icon: FaFacebookF, disabled: true },
   {
-    name: "WhatsApp",
-    href: "https://wa.me/5513991298550",
+    name: 'WhatsApp',
+    href: 'https://wa.me/5513991298550',
     icon: FaWhatsapp,
     disabled: false,
   },
-];
+]
 
 const developerInfo = {
-  name: "Winston",
-  link: "https://instagram.com/win_ajr",
-};
+  name: 'Winston',
+  link: 'https://instagram.com/win_ajr',
+}
 
-// --- ANIMAÇÕES ---
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1, delayChildren: 0.2 },
-  },
-};
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
-};
-
-// --- COMPONENTE PRINCIPAL ---
 export default function Footer() {
-  const { handleNavClick } = useSmoothScroll({});
-  const currentYear = new Date().getFullYear();
+  const { handleNavClick } = useSmoothScroll({})
+  const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-[#2A4C68] text-[#CAD8E1]">
-      <div className="mx-auto max-w-7xl px-6 py-16 sm:py-24 lg:px-8">
-        <motion.div
-          className="grid grid-cols-1 gap-12 lg:grid-cols-3"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={containerVariants}
-        >
-          {/* Coluna 1: Logo e Descrição */}
-          <motion.div className="space-y-4" variants={itemVariants}>
+    <footer className="border-t border-[var(--color-spruce-border)] bg-[var(--color-spruce)] text-[#CFE0D7]">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-4">
             <a
               href="#inicio"
-              onClick={(e) => handleNavClick(e, "#inicio")}
-              className="inline-block"
+              onClick={(e) => handleNavClick(e, '#inicio')}
+              className="inline-flex items-center gap-3 rounded-md"
             >
               <Image
                 src="/logo.png"
                 alt="Logo Dr. Vinícius Andrade"
-                width={100}
-                height={100}
+                width={56}
+                height={56}
+                className="h-14 w-14 rounded-md object-contain"
               />
+              <div>
+                <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-white">
+                  Dr. Vinícius Andrade
+                </h3>
+                <p className="text-xs font-bold text-[var(--color-amber-light)] tabular-nums">
+                  CRMV-SP 73773
+                </p>
+              </div>
             </a>
-            <h3 className="text-xl font-bold text-white">
-              Dr. Vinícius Andrade
-            </h3>
-            <p className="max-w-xs text-sm leading-relaxed text-[#A0B8C7]">
-              Cuidado veterinário domiciliar com profissionalismo e carinho, na
+            <p className="max-w-xs text-sm leading-relaxed text-[#B9CEC3]">
+              Cuidado veterinário domiciliar com profissionalismo e carinho na
               Baixada Santista.
             </p>
-          </motion.div>
+          </div>
 
-          {/* Coluna 2: Navegação */}
-          <motion.div variants={itemVariants}>
-            <h4 className="font-semibold uppercase tracking-wider text-white">
+          <div className="lg:col-span-5">
+            <h4 className="font-[family-name:var(--font-display)] text-sm font-bold text-white">
               Navegação
             </h4>
-            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href)}
-                    className="block py-1 transition-colors hover:text-white"
+                    className="inline-block py-1 underline-offset-4 transition-colors hover:text-white hover:underline"
                   >
                     {link.label}
                   </a>
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
-          {/* Coluna 3: Contato e Redes Sociais */}
-          <motion.div variants={itemVariants}>
-            <h4 className="font-semibold uppercase tracking-wider text-white">
-              Contato
+          <div className="lg:col-span-3">
+            <h4 className="font-[family-name:var(--font-display)] text-sm font-bold text-white">
+              Canais e Redes
             </h4>
-            <div className="mt-4 flex gap-6 text-2xl">
+            <p className="mt-3 text-sm text-[#B9CEC3] tabular-nums">
+              (13) 99129-8550
+            </p>
+            <p className="mt-1 text-sm text-[#B9CEC3]">
+              viniciusafjoao@gmail.com
+            </p>
+            <div className="mt-5 flex gap-3">
               {socialLinks.map((social) => (
                 <a
                   key={social.name}
                   href={social.href}
-                  target={social.disabled ? "_self" : "_blank"}
+                  target={social.disabled ? '_self' : '_blank'}
                   rel="noopener noreferrer"
-                  aria-label={`${social.name}${social.disabled ? " (em breve)" : ""}`}
+                  aria-label={`${social.name}${social.disabled ? ' (em breve)' : ''}`}
                   onClick={(e) => social.disabled && e.preventDefault()}
-                  className={`transition-transform hover:scale-110 ${
+                  className={`flex h-10 w-10 items-center justify-center rounded-md border border-[#2C5A4D] bg-[#163B31] text-lg transition-colors ${
                     social.disabled
-                      ? "cursor-not-allowed opacity-50"
-                      : "hover:text-white"
+                      ? 'cursor-not-allowed opacity-45'
+                      : 'text-white hover:border-[var(--color-amber-light)] hover:text-[var(--color-amber-light)]'
                   }`}
                 >
-                  <social.icon />
+                  <social.icon aria-hidden="true" />
                 </a>
               ))}
             </div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
-        {/* Linha de Créditos */}
-        <motion.div
-          className="mt-16 border-t border-[#4A6C88] pt-8 text-center text-xs text-[#A0B8C7]"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-        >
+        <div className="mt-12 flex flex-col items-center justify-between gap-2 border-t border-[#254E42] pt-6 text-xs text-[#9BB5A8] sm:flex-row">
           <p>
             © {currentYear} Dr. Vinícius Andrade. Todos os direitos reservados.
           </p>
-          <p className="mt-1">
-            Desenvolvido por{" "}
+          <p>
+            Desenvolvido por{' '}
             <a
               href={developerInfo.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-white transition-colors hover:underline"
+              className="font-semibold text-white underline-offset-4 hover:underline"
             >
               {developerInfo.name}
             </a>
           </p>
-        </motion.div>
+        </div>
       </div>
     </footer>
-  );
+  )
 }

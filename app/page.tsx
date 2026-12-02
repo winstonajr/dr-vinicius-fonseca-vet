@@ -17,13 +17,23 @@ import Footer from './components/Footer'
 async function getData(): Promise<{ paginaPrincipalData: PaginaPrincipalData; galeriaData: FotoGaleria[] }> {
   const paginaPrincipalQuery = `*[_type == "paginaPrincipal"][0]`
   const galeriaQuery = `*[_type == "fotoGaleria"]`
-  
-  const [paginaPrincipalData, galeriaData] = await Promise.all([
-    client.fetch(paginaPrincipalQuery),
-    client.fetch(galeriaQuery)
-  ]);
 
-  return { paginaPrincipalData, galeriaData }
+  try {
+    const [paginaPrincipalData, galeriaData] = await Promise.all([
+      client.fetch(paginaPrincipalQuery),
+      client.fetch(galeriaQuery),
+    ])
+
+    return {
+      paginaPrincipalData: paginaPrincipalData ?? ({} as PaginaPrincipalData),
+      galeriaData: galeriaData ?? [],
+    }
+  } catch {
+    return {
+      paginaPrincipalData: {} as PaginaPrincipalData,
+      galeriaData: [],
+    }
+  }
 }
 // A página agora é um componente de servidor assíncrono
 export default async function Home() {

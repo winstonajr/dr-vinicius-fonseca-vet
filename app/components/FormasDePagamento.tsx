@@ -1,11 +1,9 @@
 'use client'
 
 import React from 'react'
-import { motion, Variants } from 'framer-motion'
 import { FaMoneyBillWave, FaCreditCard, FaPix } from 'react-icons/fa6'
 import { FaWhatsapp } from 'react-icons/fa'
 
-// --- DADOS E CONSTANTES ---
 const metodosPagamento = [
   {
     icon: FaPix,
@@ -24,80 +22,71 @@ const metodosPagamento = [
   },
 ]
 
-// --- ANIMAÇÕES ---
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.15, delayChildren: 0.2 },
-  },
-}
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
-}
-
-// --- SUBCOMPONENTES ---
-function PaymentMethod({ icon: Icon, title, description }: (typeof metodosPagamento)[0]) {
-  return (
-    <motion.div className="flex items-center gap-4 rounded-xl bg-[#F8FAFC] p-4 shadow-sm" variants={itemVariants}>
-      <Icon className="h-8 w-8 flex-shrink-0 text-[#37699E]" />
-      <div>
-        <h3 className="font-bold text-[#2A4C68]">{title}</h3>
-        <p className="text-sm text-[#777]">{description}</p>
-      </div>
-    </motion.div>
-  )
-}
-
-// --- COMPONENTE PRINCIPAL ---
 export default function FormasDePagamento() {
   return (
-    <section id="formas-pagamento" className="bg-white py-20 md:py-28">
-      <div className="mx-auto max-w-6xl px-6">
-        <motion.div
-          className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={containerVariants}
-        >
-          {/* Coluna Esquerda: Formas de Pagamento */}
-          <motion.div variants={itemVariants}>
-            <h2 className="text-3xl font-extrabold text-[#2A4C68] sm:text-4xl">
-              Pagamento Facilitado
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-[#777]">
-              Para sua total comodidade e segurança, o pagamento pode ser realizado ao final da consulta através das seguintes formas:
-            </p>
-            <div className="mt-8 space-y-4">
-              {metodosPagamento.map((metodo) => (
-                <PaymentMethod key={metodo.title} {...metodo} />
-              ))}
-            </div>
-          </motion.div>
+    <section
+      id="formas-pagamento"
+      className="border-b border-[var(--color-rule)] bg-[var(--color-ground)] py-16 md:py-24"
+    >
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14">
+        <div className="lg:col-span-7">
+          <h2 className="font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight text-[var(--color-ink)] sm:text-4xl">
+            Pagamento Facilitado
+          </h2>
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-[var(--color-ink-secondary)]">
+            Para sua total comodidade e segurança, o pagamento é realizado ao
+            final da consulta através das seguintes formas:
+          </p>
 
-          {/* Coluna Direita: Bloco de Ação */}
-          <motion.div
-            className="flex flex-col items-center justify-center rounded-2xl bg-[#E9F2F9] p-8 text-center shadow-lg lg:p-12" // <-- CORREÇÃO: Adicionado 'items-center'
-            variants={itemVariants}
-          >
-            <h3 className="text-2xl font-bold text-[#2A4C68]">Consulte Valores e Agende</h3>
-            <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-[#5C86B5]">
-              O valor final da consulta pode variar com a localização. Entre em contato para receber um orçamento preciso e agendar o melhor horário para seu pet.
+          <ul className="mt-7 divide-y divide-[var(--color-rule)] rounded-lg border border-[var(--color-rule-strong)] bg-white">
+            {metodosPagamento.map((metodo) => {
+              const Icon = metodo.icon
+              return (
+                <li
+                  key={metodo.title}
+                  className="flex items-center gap-4 px-5 py-4 sm:px-6"
+                >
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[var(--color-rule)] bg-[var(--color-ground)] text-[var(--color-pine)]">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <h3 className="font-[family-name:var(--font-display)] text-base font-bold text-[var(--color-ink)]">
+                      {metodo.title}
+                    </h3>
+                    <p className="text-sm text-[var(--color-ink-secondary)]">
+                      {metodo.description}
+                    </p>
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+
+        <div className="flex flex-col justify-between rounded-lg border border-[var(--color-rule-strong)] bg-[var(--color-surface-sage)] p-6 sm:p-8 lg:col-span-5">
+          <div>
+            <h3 className="font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--color-ink)]">
+              Consulte Valores e Agende
+            </h3>
+            <p className="mt-3 text-base leading-relaxed text-[var(--color-ink-secondary)]">
+              O valor final da consulta pode variar com a localização. Entre em
+              contato para receber um orçamento preciso e agendar o melhor
+              horário para seu pet.
             </p>
+          </div>
+
+          <div className="mt-8">
             <a
               href="https://wa.me/5513991298550?text=Ol%C3%A1%21+Gostaria+de+consultar+o+valor+de+uma+consulta+e+verificar+a+disponibilidade+de+agendamento."
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#4CAF50] px-8 py-3.5 text-lg font-semibold text-white shadow-lg transition-transform duration-300 hover:scale-105"
+              className="inline-flex w-full items-center justify-center gap-2.5 rounded-md bg-[var(--color-pine)] px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-[var(--color-pine-hover)] sm:w-auto"
             >
-              <FaWhatsapp className="h-6 w-6" />
+              <FaWhatsapp className="h-5 w-5" aria-hidden="true" />
               <span>Consultar / Agendar</span>
             </a>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   )

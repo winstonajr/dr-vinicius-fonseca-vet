@@ -1,10 +1,8 @@
 'use client'
 
 import React from 'react'
-import { motion, Variants } from 'framer-motion'
 import { FaWhatsapp, FaEnvelope, FaPhoneAlt } from 'react-icons/fa'
 
-// --- DADOS E CONSTANTES ---
 const metodosContato = [
   {
     icon: FaWhatsapp,
@@ -13,7 +11,7 @@ const metodosContato = [
     href: 'https://wa.me/5513991298550?text=Ol%C3%A1%21+Gostaria+de+agendar+uma+consulta.',
     ctaText: 'Iniciar Conversa',
     ariaLabel: 'Iniciar conversa no WhatsApp',
-    color: 'hover:border-green-500',
+    primary: true,
   },
   {
     icon: FaPhoneAlt,
@@ -22,7 +20,7 @@ const metodosContato = [
     href: 'tel:+5513991298550',
     ctaText: 'Ligar Agora',
     ariaLabel: 'Ligar para o número',
-    color: 'hover:border-blue-500',
+    primary: false,
   },
   {
     icon: FaEnvelope,
@@ -31,79 +29,74 @@ const metodosContato = [
     href: 'mailto:viniciusafjoao@gmail.com',
     ctaText: 'Enviar E-mail',
     ariaLabel: 'Enviar um e-mail',
-    color: 'hover:border-gray-500',
+    primary: false,
   },
 ]
 
-// --- ANIMAÇÕES ---
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.15, delayChildren: 0.2 },
-  },
-}
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
-}
-
-
-// --- SUBCOMPONENTES ---
-function ContactCard({ icon: Icon, title, detail, href, ctaText, ariaLabel, color }: (typeof metodosContato)[0]) {
-  return (
-    <motion.div
-      className="flex flex-col rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-lg"
-      variants={itemVariants}
-    >
-      <Icon className="mx-auto h-12 w-12 text-[#2A4C68]" />
-      <h3 className="mt-6 text-xl font-bold text-[#2A4C68]">{title}</h3>
-      <p className="mt-2 flex-grow text-lg text-[#5C86B5]">{detail}</p>
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={ariaLabel}
-        className={`mt-8 inline-block rounded-lg border-2 border-transparent bg-[#E9F2F9] px-6 py-3 font-semibold text-[#37699E] transition-all duration-300 hover:bg-white ${color} hover:text-[#2A4C68]`}
-      >
-        {ctaText}
-      </a>
-    </motion.div>
-  )
-}
-
-// --- COMPONENTE PRINCIPAL ---
 export default function Contato() {
   return (
-    <section id="contato" className="bg-white py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-6">
-        <motion.div
-          className="text-center"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <h2 className="text-3xl font-extrabold text-[#2A4C68] sm:text-4xl">
-            Entre em Contato
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-[#777]">
-            Escolha a forma que for mais conveniente para você. Estou à disposição para agendar uma consulta ou esclarecer qualquer dúvida.
-          </p>
-        </motion.div>
+    <section
+      id="contato"
+      className="bg-[var(--color-ground)] py-16 md:py-24"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="flex flex-col justify-between gap-4 border-b border-[var(--color-rule)] pb-6 md:flex-row md:items-end">
+          <div>
+            <h2 className="font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight text-[var(--color-ink)] sm:text-4xl">
+              Entre em Contato
+            </h2>
+            <p className="mt-2 max-w-2xl text-base leading-relaxed text-[var(--color-ink-secondary)]">
+              Escolha a forma mais conveniente para você. Estou à disposição
+              para agendar uma consulta ou esclarecer qualquer dúvida.
+            </p>
+          </div>
+          <span className="text-sm font-semibold text-[var(--color-amber-seal)] tabular-nums">
+            Atendimento das 08h às 20h
+          </span>
+        </div>
 
-        <motion.div
-          className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={containerVariants}
-        >
-          {metodosContato.map((metodo) => (
-            <ContactCard key={metodo.title} {...metodo} />
-          ))}
-        </motion.div>
+        <div className="mt-10 grid grid-cols-1 divide-y divide-[var(--color-rule)] rounded-lg border border-[var(--color-rule-strong)] bg-white md:grid-cols-3 md:divide-x md:divide-y-0">
+          {metodosContato.map((metodo) => {
+            const Icon = metodo.icon
+            return (
+              <div
+                key={metodo.title}
+                className="flex flex-col justify-between p-6 sm:p-8"
+              >
+                <div>
+                  <div className="flex items-center gap-3">
+                    <Icon
+                      className="h-5 w-5 text-[var(--color-pine)]"
+                      aria-hidden="true"
+                    />
+                    <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-[var(--color-ink)]">
+                      {metodo.title}
+                    </h3>
+                  </div>
+                  <p className="mt-3 text-base font-semibold text-[var(--color-ink-secondary)] tabular-nums">
+                    {metodo.detail}
+                  </p>
+                </div>
+
+                <div className="mt-6">
+                  <a
+                    href={metodo.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={metodo.ariaLabel}
+                    className={`inline-flex items-center justify-center rounded-md px-4 py-2.5 text-sm font-semibold transition-colors ${
+                      metodo.primary
+                        ? 'bg-[var(--color-pine)] text-white hover:bg-[var(--color-pine-hover)]'
+                        : 'border border-[var(--color-rule-strong)] bg-[var(--color-ground)] text-[var(--color-ink)] hover:bg-[var(--color-surface-sage)]'
+                    }`}
+                  >
+                    {metodo.ctaText}
+                  </a>
+                </div>
+              </div>
+            )
+          })}
+        </div>
       </div>
     </section>
   )
