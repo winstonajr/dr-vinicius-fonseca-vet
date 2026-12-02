@@ -14,7 +14,7 @@
     "framer-motion": "^12.23.9",
     "keen-slider": "^6.8.6",
     "lucide-react": "^0.526.0",
-    "next": "15.4.4",
+    "next": "15.4.10",
     "next-sanity": "^10.0.10",
     "prettier": "^3.6.2",
     "react": "19.1.0",
