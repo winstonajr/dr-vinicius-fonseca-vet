@@ -1,6 +1,6 @@
 'use client'
 
-import React from 'react'
+import React, { useState } from 'react'
 import Image from 'next/image'
 import { FaWhatsapp } from 'react-icons/fa'
 import { MapPin, Clock4, ShieldCheck } from 'lucide-react'
@@ -22,6 +22,7 @@ const cidadesAtendidas = [
 ]
 
 export default function Hero({ data }: { data: PaginaPrincipalData }) {
+  const [imageLoaded, setImageLoaded] = useState(false)
   const heroImgUrl = data?.imagemHero
     ? urlFor(data.imagemHero).width(720).height(720).url()
     : '/og-image.png'
@@ -90,14 +91,25 @@ export default function Hero({ data }: { data: PaginaPrincipalData }) {
         </div>
 
         <div className="flex flex-col justify-between rounded-xl border border-[var(--color-rule-strong)] bg-[var(--color-surface-sage)] p-4 sm:p-5 lg:col-span-5">
-          <div className="relative aspect-square w-full overflow-hidden rounded-lg border border-[var(--color-rule-strong)] bg-[var(--color-spruce)]">
+          <div className="relative aspect-square w-full overflow-hidden rounded-lg border border-[var(--color-rule-strong)] bg-[#C7D5CD]">
+            {!imageLoaded && (
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 animate-pulse bg-[#C7D5CD]"
+              />
+            )}
             <Image
               src={heroImgUrl}
               alt="Dr. Vinícius Fonseca realizando atendimento veterinário em domicílio"
               width={720}
               height={720}
-              className="h-full w-full object-cover"
+              className={`h-full w-full object-cover transition-opacity duration-300 ${
+                imageLoaded ? 'opacity-100' : 'opacity-0'
+              }`}
               priority
+              loading="eager"
+              fetchPriority="high"
+              onLoad={() => setImageLoaded(true)}
             />
           </div>
 

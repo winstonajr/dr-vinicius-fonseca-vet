@@ -40,7 +40,7 @@ export default function Galeria({ images }: { images: FotoGaleria[] }) {
               key={image._id}
               className="mx-3 w-60 overflow-hidden rounded-lg border border-[var(--color-rule-strong)] bg-[var(--color-ground)] p-2 sm:w-64"
             >
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded">
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded bg-[var(--color-surface-sage)]">
                 <Image
                   src={urlFor(image.imagem).width(960).height(1280).quality(80).url()}
                   alt={image.alt}

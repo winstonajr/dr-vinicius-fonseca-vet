@@ -1,6 +1,6 @@
 'use client'
 
-import React from 'react'
+import React, { useState } from 'react'
 import Image from 'next/image'
 import { Check } from 'lucide-react'
 import { urlFor } from '@/sanity/lib/image'
@@ -14,6 +14,7 @@ const destaques = [
 ]
 
 export default function Sobre({ data }: { data: PaginaPrincipalData }) {
+  const [imageLoaded, setImageLoaded] = useState(false)
   const sobreImgUrl = data?.imagemSobre
     ? urlFor(data.imagemSobre).width(640).height(640).url()
     : '/og-image.png'
@@ -26,13 +27,24 @@ export default function Sobre({ data }: { data: PaginaPrincipalData }) {
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <div className="rounded-xl border border-[var(--color-rule-strong)] bg-[var(--color-ground)] p-3 sm:p-4">
-            <Image
-              src={sobreImgUrl}
-              alt="Foto de perfil do Dr. Vinícius Andrade da Fonseca João"
-              width={640}
-              height={640}
-              className="aspect-square w-full rounded-lg object-cover"
-            />
+            <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-[var(--color-surface-sage)]">
+              {!imageLoaded && (
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 animate-pulse bg-[var(--color-surface-sage)]"
+                />
+              )}
+              <Image
+                src={sobreImgUrl}
+                alt="Foto de perfil do Dr. Vinícius Andrade da Fonseca João"
+                width={640}
+                height={640}
+                className={`h-full w-full object-cover transition-opacity duration-300 ${
+                  imageLoaded ? 'opacity-100' : 'opacity-0'
+                }`}
+                onLoad={() => setImageLoaded(true)}
+              />
+            </div>
             <div className="mt-3 flex items-center justify-between px-1 text-xs font-semibold text-[var(--color-ink-secondary)]">
               <span>Médico Veterinário Responsável</span>
               <span className="font-bold text-[var(--color-amber-seal)] tabular-nums">

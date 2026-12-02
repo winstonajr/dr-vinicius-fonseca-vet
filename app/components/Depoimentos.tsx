@@ -1,5 +1,6 @@
 'use client'
 import { useState, useEffect } from 'react'
+import Image from 'next/image'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Quote } from 'lucide-react'
 
@@ -84,12 +85,13 @@ export default function Depoimentos() {
                 {/* Foto do tutor/pet */}
                 <div className="flex-shrink-0 w-20 h-20 rounded-full overflow-hidden border-4 border-[#25D366]">
                   {depoimento.fotoUrl ? (
-                    <img
+                    <Image
                       src={depoimento.fotoUrl}
                       alt={`Foto do tutor ${depoimento.tutor}`}
+                      width={80}
+                      height={80}
+                      unoptimized
                       className="object-cover w-full h-full"
-                      loading="lazy"
-                      decoding="async"
                     />
                   ) : (
                     <div className="flex items-center justify-center w-full h-full bg-[#CAD8E1] text-[#2A4C68] font-semibold text-lg select-none">
