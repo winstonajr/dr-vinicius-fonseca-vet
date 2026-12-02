@@ -6,6 +6,7 @@ import { FaWhatsapp } from 'react-icons/fa'
 import { MapPin, Clock4, ShieldCheck } from 'lucide-react'
 import { urlFor } from '@/sanity/lib/image'
 import { PaginaPrincipalData } from '@/sanity/lib/types'
+import { usePageReveal } from './PageRevealShell'
 
 const fichaAgendamento = [
   { etapa: '01', titulo: 'Pet', detalhe: 'Nome e espécie' },
@@ -23,9 +24,15 @@ const cidadesAtendidas = [
 
 export default function Hero({ data }: { data: PaginaPrincipalData }) {
   const [imageLoaded, setImageLoaded] = useState(false)
+  const { notifyHeroReady } = usePageReveal()
   const heroImgUrl = data?.imagemHero
     ? urlFor(data.imagemHero).width(720).height(720).url()
     : '/og-image.png'
+
+  const handleImageComplete = () => {
+    setImageLoaded(true)
+    notifyHeroReady()
+  }
 
   return (
     <section
@@ -109,7 +116,8 @@ export default function Hero({ data }: { data: PaginaPrincipalData }) {
               priority
               loading="eager"
               fetchPriority="high"
-              onLoad={() => setImageLoaded(true)}
+              onLoad={handleImageComplete}
+              onError={handleImageComplete}
             />
           </div>
 

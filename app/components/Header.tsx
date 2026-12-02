@@ -67,13 +67,15 @@ export default function Header() {
             aria-label="Voltar ao início da página"
             className="flex items-center gap-3 rounded-md text-[var(--color-ink)]"
           >
-            <Image
-              src="/logo.png"
-              width={40}
-              height={40}
-              alt="Logo Dr. Vinícius Fonseca"
-              className="h-10 w-10 rounded-md object-contain"
-            />
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[var(--color-spruce)] p-1.5">
+              <Image
+                src="/logo.png"
+                width={32}
+                height={32}
+                alt="Logo Dr. Vinícius Fonseca"
+                className="h-full w-full object-contain"
+              />
+            </span>
             <span className="font-[family-name:var(--font-display)] text-lg font-bold tracking-tight sm:text-xl">
               Dr. Vinícius Fonseca
             </span>

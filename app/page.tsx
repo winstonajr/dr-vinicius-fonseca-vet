@@ -13,6 +13,7 @@ import { client } from '../sanity/lib/client'
 import { PaginaPrincipalData, FotoGaleria } from '../sanity/lib/types'
 import Header from './components/Header'
 import Footer from './components/Footer'
+import PageRevealShell from './components/PageRevealShell'
 
 async function getData(): Promise<{ paginaPrincipalData: PaginaPrincipalData; galeriaData: FotoGaleria[] }> {
   const paginaPrincipalQuery = `*[_type == "paginaPrincipal"][0]`
@@ -41,22 +42,22 @@ export default async function Home() {
   const { paginaPrincipalData, galeriaData } = await getData()
 
   return (
-    <>
-    <Header/>
+    <PageRevealShell>
+      <Header/>
 
-    <main>
-      <Hero data={paginaPrincipalData} />
-      <Sobre data={paginaPrincipalData} />
-      <Servicos />
-      <AreaDeAtendimento />
-      <Galeria images={galeriaData} />
-      <Agendamento />
-      <FormasDePagamento />
-      <FAQ />
-      <Contato />
-    </main>
+      <main>
+        <Hero data={paginaPrincipalData} />
+        <Sobre data={paginaPrincipalData} />
+        <Servicos />
+        <AreaDeAtendimento />
+        <Galeria images={galeriaData} />
+        <Agendamento />
+        <FormasDePagamento />
+        <FAQ />
+        <Contato />
+      </main>
 
-    <Footer/>
-    </>
+      <Footer/>
+    </PageRevealShell>
   );
 }
